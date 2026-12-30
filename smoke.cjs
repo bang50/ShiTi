@@ -11,16 +11,16 @@ assert(home().includes('href="https://github.com/bang50/ShiTi"'))
 archive();assert(modal.innerHTML.includes('href="https://github.com/bang50/ShiTi"'))
 for(let i=0;i<100;i++){
  const set=paper()
- assert.equal(new Set(set.map(q=>q.id)).size,8)
+ assert.equal(new Set(set.map(q=>q.id)).size,90)
  assert(!set.some(q=>q.hold))
 }
-for(const q of Q){
+for(const q of pool){
  const [choices,answer]=cardOptions(q).split('<details')
  assert(!choices.includes('正确答案')&&answer.includes('正确答案'))
 }
 setup();preset(defaults);begin()
 for(const id of S.run.ids)S.run.done[id]=D[id].a
-finish(false);assert(results().includes('需要网络环境'));assert(results().includes('href="https://github.com/bang50/ShiTi"'));assert.equal(results().split('Star on GitHub').length,2);assert.equal(S.log[0].score,10)
+finish(false);assert(results().includes('需要网络环境'));assert(results().includes('href="https://github.com/bang50/ShiTi"'));assert.equal(results().split('Star on GitHub').length,2);assert.equal(S.log[0].score,100)
 const completed=fileData()
 setup();preset([0,1,0]);begin()
 const target=D[S.run.ids[0]]
